@@ -1,8 +1,24 @@
-# 🎬 Le Cinéphile
+# Le Cinéphile
 
-Application web full stack de notation et de recommandation de films, réalisée en projet de groupe (1re année, CentraleSupélec – ST4 Informatique & Numérique).
+Application web full stack de notation et de recommandation de films, réalisée en projet de groupe (1re année, CentraleSupélec - ST4 Informatique & Numérique).
 
-Chaque utilisateur peut noter et critiquer des films, réagir aux critiques des autres, tenir son journal de spectateur, et recevoir des recommandations personnalisées, y compris pour trouver **un film à regarder à deux**.
+Chaque utilisateur peut noter et critiquer des films, réagir aux critiques des autres, tenir son journal de spectateur, et recevoir des recommandations personnalisées, y compris pour trouver un film à regarder à deux.
+
+## Lancer l'application en un clic
+
+1. Installez [Node.js](https://nodejs.org) (version LTS) si ce n'est pas déjà fait. C'est le seul prérequis.
+2. Téléchargez ce projet : bouton vert « Code → Download ZIP » en haut de cette page, puis dézippez-le.
+3. Lancez le fichier de démarrage :
+   - Windows : double-cliquez sur `lancer.bat`
+   - macOS / Linux : dans un terminal ouvert dans le dossier, tapez `bash lancer.sh`
+
+C'est tout. Le script installe automatiquement ce qui est nécessaire (uniquement au premier lancement, ce qui prend 1 à 2 minutes), démarre l'application et l'ouvre dans votre navigateur à l'adresse http://localhost:3000. Aucune autre manipulation n'est nécessaire.
+
+Pour commencer : créez un compte (lien « Créer un compte » sur la page de connexion), notez quelques films, et vos recommandations apparaissent sur votre profil. Pour le mode duo, créez un second compte et notez aussi quelques films avec lui.
+
+Pour arrêter l'application, fermez les fenêtres « backend » et « frontend » (Windows) ou faites Ctrl+C dans le terminal (macOS / Linux).
+
+> Les recommandations utilisent Python 3. S'il est installé, le script s'occupe du reste ; sinon, l'application fonctionne normalement, sans les recommandations.
 
 ## Fonctionnalités
 
@@ -25,7 +41,9 @@ Chaque utilisateur peut noter et critiquer des films, réagir aux critiques des 
 | Recommandation | Python : vectorisation TF-IDF + réduction SVD (scikit-learn) des métadonnées des films, similarité cosinus (NumPy) |
 | Données | API TMDB (The Movie Database) |
 
-## Lancer le projet en local
+## Lancement manuel (facultatif)
+
+Cette section n'est utile que si vous préférez lancer les serveurs vous-même au lieu d'utiliser `lancer.bat` / `lancer.sh`.
 
 **Prérequis** : [Node.js](https://nodejs.org) 18 ou plus récent, [Git](https://git-scm.com) (ou le bouton « Code → Download ZIP » de GitHub), et Python 3 (pour les recommandations).
 
@@ -51,9 +69,9 @@ Pour les recommandations :
 pip install -r requirements.txt
 ```
 
-> Le backend appelle la commande `python`. Sous macOS/Linux, si seule la commande `python3` existe, créez un alias ou un environnement virtuel.
+> Le backend utilise `python` sous Windows et `python3` sous macOS/Linux. Pour changer, définissez `PYTHON_CMD` dans `backend/.env`.
 
-### 2. Frontend (sur http://localhost:5173)
+### 2. Frontend (sur http://localhost:3000)
 
 Dans un second terminal :
 
@@ -63,13 +81,7 @@ npm install
 npm run dev
 ```
 
-Ouvrez ensuite http://localhost:5173 :
-
-1. créez un compte (lien « Créer un compte » sur la page de connexion) ;
-2. notez quelques films ;
-3. vos recommandations apparaissent sur votre profil. Pour le mode duo, créez un second compte et notez aussi quelques films avec lui.
-
-Les deux terminaux (backend et frontend) doivent rester ouverts pendant l'utilisation.
+Ouvrez ensuite http://localhost:3000. Les deux terminaux (backend et frontend) doivent rester ouverts pendant l'utilisation.
 
 ## Structure
 

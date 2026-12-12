@@ -5,6 +5,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Commande Python : "python" sous Windows, "python3" sous macOS/Linux (modifiable via PYTHON_CMD dans .env)
+const PYTHON =
+  process.env.PYTHON_CMD || (process.platform === 'win32' ? 'python' : 'python3');
+
 /**
  * Appelle le script Python en lui passant le mot-clé 'duo' et les deux IDs d'utilisateurs.
  * @param {number|string} user1Id
@@ -17,7 +21,7 @@ export const getDuoPythonRecommendations = (user1Id, user2Id) => {
     const scriptPath = path.join(__dirname, '..', 'recommendation.py');
 
     exec(
-      `python "${scriptPath}" duo ${user1Id} ${user2Id}`,
+      `${PYTHON} "${scriptPath}" duo ${user1Id} ${user2Id}`,
       (error, stdout) => {
         if (error) {
           console.error(`Erreur d'exécution Python Duo: ${error}`);

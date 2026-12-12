@@ -5,11 +5,15 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Commande Python : "python" sous Windows, "python3" sous macOS/Linux (modifiable via PYTHON_CMD dans .env)
+const PYTHON =
+  process.env.PYTHON_CMD || (process.platform === 'win32' ? 'python' : 'python3');
+
 // Pour les films similaires
 export const getPythonRecommendations = (movieId) => {
   return new Promise((resolve, reject) => {
     const scriptPath = path.join(__dirname, '..', 'recommendation.py');
-    exec(`python "${scriptPath}" movie ${movieId}`, (error, stdout) => {
+    exec(`${PYTHON} "${scriptPath}" movie ${movieId}`, (error, stdout) => {
       if (error) {
         return reject(new Error('Erreur recommandation film'));
       }
@@ -26,7 +30,7 @@ export const getPythonRecommendations = (movieId) => {
 export const getUserPythonRecommendations = (userId) => {
   return new Promise((resolve, reject) => {
     const scriptPath = path.join(__dirname, '..', 'recommendation.py');
-    exec(`python "${scriptPath}" user ${userId}`, (error, stdout) => {
+    exec(`${PYTHON} "${scriptPath}" user ${userId}`, (error, stdout) => {
       if (error) {
         return reject(new Error('Erreur recommandation utilisateur'));
       }

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Garder le bon format de fin de ligne pour les scripts de lancement
+*.sh text eol=lf
+*.bat text eol=crlf
