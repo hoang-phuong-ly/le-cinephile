@@ -1,0 +1,43 @@
+.scroll-top-button {
+  position: fixed;
+
+  bottom: 10px;
+  right: 10px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  border: 3px solid var(--ink);
+
+  background: var(--paper);
+  color: var(--ink);
+
+  font-size: 20px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  z-index: 9999;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.scroll-top-button.visible {
+  opacity: 0.15;
+  pointer-events: auto;
+}
+
+.scroll-top-button.visible:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  background: var(--paper-dark);
+}
